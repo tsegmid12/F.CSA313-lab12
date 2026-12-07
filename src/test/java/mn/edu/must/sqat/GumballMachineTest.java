@@ -207,6 +207,16 @@ class GumballMachineTest {
         }
     }
 
+    @Test
+    void regressionLastGumballClearsCoinFlag() {
+        GumballMachine machine = machineWithCoin(1);
+
+        assertTrue(machine.turnCrank());
+
+        assertEquals(GumballMachine.State.SOLD_OUT, machine.getState());
+        assertFalse(machine.hasCoin());
+    }
+
     private static GumballMachine machineWithCoin(int gumballs) {
         GumballMachine machine = new GumballMachine(gumballs);
         assertTrue(machine.insertCoin());
