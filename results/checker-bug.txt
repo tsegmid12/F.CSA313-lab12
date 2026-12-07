@@ -1,0 +1,268 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< mn.edu.must.sqat:lab12-fsm >---------------------
+[INFO] Building lab12-fsm 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lab12-fsm ---
+[INFO] skip non existing resourceDirectory C:\4A\F.CSA313-lab12\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lab12-fsm ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lab12-fsm ---
+[INFO] skip non existing resourceDirectory C:\4A\F.CSA313-lab12\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lab12-fsm ---
+[INFO] Recompiling the module because of added or removed source files.
+[INFO] Compiling 2 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lab12-fsm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running mn.edu.must.sqat.ExplorerTest
+Bounded checker: depths 0..5
+Starting gumballs: [0, 1, 3]
+Events: [insertCoin, ejectCoin, turnCrank, refill(2)]
+Checked executions: 4095
+Invariant-violating executions: 196
+Shortest counterexample: Violation[initialGumballs=1, events=[insertCoin, turnCrank], invariants=[I3]]
+Violations:
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=0, events=[refill(2), insertCoin, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, insertCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, insertCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, insertCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, ejectCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, ejectCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, ejectCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, ejectCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, refill(2), ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, refill(2), turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, insertCoin, turnCrank, refill(2), refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, ejectCoin, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, ejectCoin, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, ejectCoin, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, ejectCoin, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, ejectCoin, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, ejectCoin, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, ejectCoin, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, insertCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, insertCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, insertCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, ejectCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, ejectCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, ejectCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, ejectCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, refill(2), ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, refill(2), turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, insertCoin, refill(2), refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, insertCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, insertCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, insertCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, ejectCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, ejectCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, ejectCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, ejectCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, refill(2), ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, refill(2), turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, ejectCoin, refill(2), refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, insertCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, insertCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, insertCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, ejectCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, ejectCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, ejectCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, ejectCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, refill(2), ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, refill(2), turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, turnCrank, refill(2), refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), ejectCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), ejectCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), ejectCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), refill(2), ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), refill(2), turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[insertCoin, turnCrank, refill(2), refill(2), refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, insertCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, insertCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, insertCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, ejectCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, ejectCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, ejectCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, ejectCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, refill(2), ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, refill(2), turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, insertCoin, turnCrank, refill(2), refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, ejectCoin, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, ejectCoin, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, ejectCoin, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, ejectCoin, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, ejectCoin, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, ejectCoin, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, ejectCoin, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, turnCrank, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, turnCrank, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, turnCrank, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, turnCrank, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, turnCrank, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, turnCrank, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[ejectCoin, turnCrank, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, insertCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, insertCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, insertCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, ejectCoin, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, ejectCoin, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, ejectCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, ejectCoin, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, refill(2), ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, refill(2), turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, insertCoin, turnCrank, refill(2), refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, ejectCoin, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, ejectCoin, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, ejectCoin, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, ejectCoin, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, ejectCoin, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, ejectCoin, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, ejectCoin, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, turnCrank, insertCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, turnCrank, insertCoin, turnCrank, insertCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, turnCrank, insertCoin, turnCrank, ejectCoin], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, turnCrank, insertCoin, turnCrank, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, turnCrank, insertCoin, turnCrank, refill(2)], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, turnCrank, ejectCoin, insertCoin, turnCrank], invariants=[I3]]
+  Violation[initialGumballs=1, events=[turnCrank, turnCrank, turnCrank, insertCoin, turnCrank], invariants=[I3]]
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.048 s <<< FAILURE! -- in mn.edu.must.sqat.ExplorerTest
+[ERROR] mn.edu.must.sqat.ExplorerTest.allSequencesThroughDepthFivePreserveInvariants -- Time elapsed: 0.032 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Invariant violations found; see bounded-checker report above. ==> expected: <0> but was: <196>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at mn.edu.must.sqat.ExplorerTest.allSequencesThroughDepthFivePreserveInvariants(ExplorerTest.java:30)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ExplorerTest.allSequencesThroughDepthFivePreserveInvariants:30 Invariant violations found; see bounded-checker report above. ==> expected: <0> but was: <196>
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.069 s
+[INFO] Finished at: 2026-12-07T11:02:26+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project lab12-fsm: There are test failures.
+[ERROR] 
+[ERROR] Please refer to C:\4A\F.CSA313-lab12\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
