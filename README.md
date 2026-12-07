@@ -46,3 +46,29 @@ stateDiagram-v2
 ```
 
 `refill(n <= 0)` нь бүх төлөвт өөрчлөлтгүй, `false` буцаана. READY-ээс сүүлийн бохийг гаргах шилжилтийн зорилтот төлөв нь SOLD_OUT; энэ шилжилтийн диаграм дахь activity нь спецификацийн дагуух зорилтот үйлдлийг илэрхийлнэ.
+
+## B. Шилжилтийн тестүүд
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---:|---|---|---|---|---|
+| Э1 | Эхлэл | `new GumballMachine(3)` | `n > 0` | IDLE | `initialPositiveStockStartsIdle` |
+| Э2 | Эхлэл | `new GumballMachine(0)` | `n == 0` | SOLD_OUT | `initialZeroStockStartsSoldOut` |
+| 1 | IDLE | `insertCoin` | — | READY | `idleInsertCoinTransitionsToReady` |
+| 2 | IDLE | `ejectCoin` | ignored | IDLE | `idleEjectCoinIsIgnored` |
+| 3 | IDLE | `turnCrank` | ignored | IDLE | `idleTurnCrankIsIgnored` |
+| 4 | IDLE | `refill(n)` | `n > 0` | IDLE | `idleRefillAddsGumballs` |
+| 5 | READY | `insertCoin` | ignored | READY | `readyInsertCoinIsIgnoredAndRetainsFirstCoin` |
+| 6 | READY | `ejectCoin` | — | IDLE | `readyEjectCoinReturnsToIdle` |
+| 7 | READY | `turnCrank` | `gumballs > 1` | IDLE | `readyTurnCrankWithMultipleGumballsReturnsToIdle` |
+| 8 | READY | `turnCrank` | `gumballs == 1` | SOLD_OUT | `readyTurnCrankWithLastGumballSellsOut` |
+| 9 | READY | `refill(n)` | `n > 0` | READY | `readyRefillAddsGumballsAndRemainsReady` |
+| 10 | SOLD_OUT | `insertCoin` | ignored | SOLD_OUT | `soldOutInsertCoinIsRejected` |
+| 11 | SOLD_OUT | `ejectCoin` | ignored | SOLD_OUT | `soldOutEjectCoinIsIgnored` |
+| 12 | SOLD_OUT | `turnCrank` | ignored | SOLD_OUT | `soldOutTurnCrankIsIgnored` |
+| 13 | SOLD_OUT | `refill(n)` | `n > 0` | IDLE | `soldOutRefillTransitionsToIdle` |
+
+`refill(n <= 0)`-ийн өөрчлөлтгүй шилжилтийг `nonPositiveRefillIsIgnoredInEveryState` тест гурван төлөвт `n=0` болон `n=-1` утгаар шалгана. Шилжилтийн 13 мөр тус бүрт тусдаа тест бий; эхлэлийн хоёр төлөв мөн тусдаа шалгагдана.
+
+`results/mvn-test-B.txt`-д `Tests run: 16, Failures: 0, Errors: 0, Skipped: 0` гэж гарсан. `BUILD SUCCESS` болсон нь бүх шилжилтийн тест ногоон гэдгийг харуулж байгаа ч дотоод төлөвийн бүх инвариантыг баталсан гэсэн үг биш.
+
+Тестүүд шилжилт тус бүрийн эхлэл/төгсгөлийн төлөв, буцах утга, бохины үлдэгдэл, гаргасан бохины тоог батална. Эдгээр ажиглагдах үр дүн нь бүх боломжит дараалалд төлөв-хувьсагчийн инвариантуудыг батлахгүй; сүүлийн бохь гарах үеийн `hasCoin` талбарыг шалгагч тест санаатайгаар assertion хийхгүй тул инвариантын зөрчлийг дараагийн хэсгийн bounded checker хайна.
