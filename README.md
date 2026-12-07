@@ -33,20 +33,17 @@ stateDiagram-v2
     IDLE --> IDLE : ejectCoin [ignored] / false
     IDLE --> IDLE : turnCrank [ignored] / false
     IDLE --> IDLE : refill [n > 0] / add n; true
-    IDLE --> IDLE : refill [n <= 0] / ignored; false
 
     READY --> READY : insertCoin [ignored] / false
     READY --> IDLE : ejectCoin / hasCoin=false; true
     READY --> IDLE : turnCrank [gumballs > 1] / dispense one; hasCoin=false
     READY --> SOLD_OUT : turnCrank [gumballs == 1] / dispense one; hasCoin=false
     READY --> READY : refill [n > 0] / add n; true
-    READY --> READY : refill [n <= 0] / ignored; false
 
     SOLD_OUT --> SOLD_OUT : insertCoin [ignored] / false
     SOLD_OUT --> SOLD_OUT : ejectCoin [ignored] / false
     SOLD_OUT --> SOLD_OUT : turnCrank [ignored] / false
     SOLD_OUT --> IDLE : refill [n > 0] / add n; true
-    SOLD_OUT --> SOLD_OUT : refill [n <= 0] / ignored; false
 ```
 
 `refill(n <= 0)` нь бүх төлөвт өөрчлөлтгүй, `false` буцаана. Энэ нэмэлт guarded no-op-ийг хүснэгтэд нэг мөрөөр тэмдэглэсэн бөгөөд 13 үндсэн шилжилтийн тоонд оруулаагүй.
