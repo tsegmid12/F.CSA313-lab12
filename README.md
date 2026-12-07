@@ -31,21 +31,21 @@ stateDiagram-v2
     IDLE --> READY : insertCoin [accept] / hasCoin=true
     IDLE --> IDLE : ejectCoin [ignored] / false
     IDLE --> IDLE : turnCrank [ignored] / false
-    IDLE --> IDLE : refill(n>0) / add n; true
+    IDLE --> IDLE : refill [n > 0] / add n; true
 
     READY --> READY : insertCoin [ignored] / false
     READY --> IDLE : ejectCoin / hasCoin=false; true
     READY --> IDLE : turnCrank [gumballs > 1] / dispense one; hasCoin=false
     READY --> SOLD_OUT : turnCrank [gumballs == 1] / dispense one; hasCoin=false
-    READY --> READY : refill(n>0) / add n; true
+    READY --> READY : refill [n > 0] / add n; true
 
     SOLD_OUT --> SOLD_OUT : insertCoin [ignored] / false
     SOLD_OUT --> SOLD_OUT : ejectCoin [ignored] / false
     SOLD_OUT --> SOLD_OUT : turnCrank [ignored] / false
-    SOLD_OUT --> IDLE : refill(n>0) / add n; true
+    SOLD_OUT --> IDLE : refill [n > 0] / add n; true
 ```
 
-`refill(n <= 0)` нь бүх төлөвт өөрчлөлтгүй, `false` буцаана. READY-ээс сүүлийн бохийг гаргах шилжилтийн зорилтот төлөв нь SOLD_OUT; энэ шилжилтийн диаграм дахь activity нь спецификацийн дагуух зорилтот үйлдлийг илэрхийлнэ.
+`refill(n <= 0)` нь бүх төлөвт өөрчлөлтгүй, `false` буцаана. Энэ нэмэлт guarded no-op-ийг хүснэгтэд нэг мөрөөр тэмдэглэсэн бөгөөд 13 үндсэн шилжилтийн тоонд оруулаагүй.
 
 ## B. Шилжилтийн тестүүд
 
@@ -66,8 +66,9 @@ stateDiagram-v2
 | 11 | SOLD_OUT | `ejectCoin` | ignored | SOLD_OUT | `soldOutEjectCoinIsIgnored` |
 | 12 | SOLD_OUT | `turnCrank` | ignored | SOLD_OUT | `soldOutTurnCrankIsIgnored` |
 | 13 | SOLD_OUT | `refill(n)` | `n > 0` | IDLE | `soldOutRefillTransitionsToIdle` |
+| Нэмэлт | IDLE, READY, SOLD_OUT | `refill(n)` | `n <= 0` | тухайн төлөв хэвээр | `nonPositiveRefillIsIgnoredInEveryState` |
 
-`refill(n <= 0)`-ийн өөрчлөлтгүй шилжилтийг `nonPositiveRefillIsIgnoredInEveryState` тест гурван төлөвт `n=0` болон `n=-1` утгаар шалгана. Шилжилтийн 13 мөр тус бүрт тусдаа тест бий; эхлэлийн хоёр төлөв мөн тусдаа шалгагдана.
+`nonPositiveRefillIsIgnoredInEveryState` тест гурван төлөвт `n=0` болон `n=-1` утгаар шалгана. 13 үндсэн шилжилтийн мөр тус бүрт тусдаа тест бий; эхлэлийн хоёр төлөв мөн тусдаа шалгагдана.
 
 `results/mvn-test-B.txt`-д `Tests run: 16, Failures: 0, Errors: 0, Skipped: 0` гэж гарсан. `BUILD SUCCESS` болсон нь бүх шилжилтийн тест ногоон гэдгийг харуулж байгаа ч дотоод төлөвийн бүх инвариантыг баталсан гэсэн үг биш.
 
@@ -85,8 +86,23 @@ B хэсгийн шилжилтийн тест уг жишээг алдаагү�
 
 ### D1. Регресс тест — засвараас өмнө
 
-`regressionLastGumballClearsCoinFlag` тест нь сөрөг жишээний `insertCoin → turnCrank` дарааллыг дахин ажиллуулж, төлөв SOLD_OUT болсны дараа `hasCoin` false байхыг шаарддаг. Засвараас өмнөх улаан ажиллуулалтын бүтэн гаралт `results/mvn-test-regression-red.txt`-д байна.
+`regressionLastGumballClearsCoinFlag` тест нь сөрөг жишээний `insertCoin → turnCrank` дарааллыг дахин ажиллуулж, төлөв SOLD_OUT болсны дараа `hasCoin` false байхыг шаарддаг. `results/mvn-test-regression-red.txt`-д засвараас өмнөх `Tests run: 17, Failures: 1` гэсэн улаан үр дүн байна; унасан assertion нь `assertFalse(machine.hasCoin())`.
 
 ### D2. Засвар — зөрчилгүй шалгалт
 
-Сүүлийн бохь гаргах мөчид `hasCoin`-ийг false болгоно. Засварын дараа checker ба бүх тестийн бодит гаралтын тоо, үр дүнг энд нэмж тэмдэглэнэ.
+Сүүлийн бохь гаргах мөчид `hasCoin`-ийг false болгоно. Өөрчлөлт:
+
+```diff
+         } else {
++            hasCoin = false;
+             state = State.SOLD_OUT;
+         }
+```
+
+`results/checker-clean.txt`-д гүн 0–5 хүртэлх `4095` гүйцэтгэлд `0` инвариантын зөрчил, `BUILD SUCCESS` гарсан. `results/mvn-test-final.txt`-ийн `mvn clean test` ажиллуулалт `Tests run: 18, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` болсон. Регресс тест D1-д улаан (`17` тестээс `1` failure), D2 засварын дараа эцсийн suite-д ногоон болсон. Энэ нь энэ шалгалтын хүрээнд сөрөг жишээ арилсныг батална.
+
+Гүн 5-д зөрчилгүй гэдэг нь машины бүх оролт, ямар ч эхний утга, хязгааргүй урт дараалалд алдаа байхгүй гэсэн бүрэн баталгаа биш. Энэ checker зөвхөн эхний бохины `[0, 1, 3]` утгууд, дөрвөн event (үүний дотор `refill(2)`), урт 0–5 дараалал болон I1–I3 инвариантуудыг шалгасан. Иймээс үр дүн нь яг энэ хязгаарт баталгаа болохоос хязгаараас гадуурх үйлдэлд баталгаа биш юм.
+
+## Дүгнэлт
+
+Загвараас гаргасан шилжилтийн тестүүд нь FSM-ийн 13 шилжилт болон эхлэлийн хоёр төлөв бүрийг тусдаа, ойлгомжтой шалгалтаар баталгаажууллаа. Тэд буцах утга, очих төлөв, бохины тоо зэрэг тухайн event-ийн үр дүнг шууд харуулдаг ч төлөвийн бүх инвариантыг автоматаар батлахгүй. Bounded checker нь тогтоосон эхлэл, event олонлог, гүний хүрээн дэх 4095 дарааллыг шалгаж I1–I3 зөрчлийг хэмжив. Тэр шалгагч шилжилтийн тестүүдийн алдсан `hasCoin` алдааг хамгийн богино `insertCoin → turnCrank` сөрөг жишээгээр илрүүлсэн. Засварын дараа ижил хязгаарт 4095 гүйцэтгэл шалгахад зөрчил гараагүй. Гэхдээ хязгаараас урт дараалал, өөр эхлэл болон event параметрүүдийг энэ үр дүн батлахгүй. TLA+ шиг хэрэгсэл төлөвийн орон зай болон event дарааллыг системтэй загварчилж, инвариант ба temporal property-г шалгах ажлыг илүү том систем, олон process-ийн interleaving, өргөн хүрээний төлөвийн үед өргөжүүлдэг. Загварт суурилсан тест ба инвариант шалгалт хамтдаа тодорхой жишээний үйлдэл болон олон дарааллын шинжийг харилцан нөхөж батална.
